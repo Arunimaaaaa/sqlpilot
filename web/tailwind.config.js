@@ -8,6 +8,26 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        app: 'var(--bg)',
+        surface: 'var(--surface)',
+        surface2: 'var(--surface-2)',
+        ink: 'var(--text)',
+        ink2: 'var(--text-2)',
+        ink3: 'var(--text-3)',
+        line: 'var(--border)',
+        line2: 'var(--border-2)',
+        accent: 'var(--accent)',
+        accentweak: 'var(--accent-weak)',
+        accenttext: 'var(--accent-text)',
+        ok: 'var(--ok)',
+        okweak: 'var(--ok-weak)',
+        okline: 'var(--ok-border)',
+        danger: 'var(--danger)',
+        dangerweak: 'var(--danger-weak)',
+        dangertext: 'var(--danger-text)',
+        warn: 'var(--warn)',
+        warnweak: 'var(--warn-weak)',
+        warnline: 'var(--warn-border)',
         brand: {
           50: '#f0f9ff',
           100: '#e0f2fe',

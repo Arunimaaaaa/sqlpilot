@@ -1,7 +1,11 @@
 import { Router, Request, Response } from 'express';
+import crypto from 'crypto';
 import { metadataStore } from '../db/metadata.store';
 import { hashPassword, comparePassword, signToken } from '../auth/jwt';
 import { z } from 'zod';
+
+// Fixed identity for the out-of-the-box demo session.
+const DEMO_EMAIL = 'developer@sqlpilot.local';
 
 const router = Router();
 
@@ -66,6 +70,25 @@ router.post('/login', async (req: Request, res: Response): Promise<void> => {
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message || 'Login failed' });
+  }
+});
+
+// POST /api/auth/demo -> issue a REAL signed JWT for a shared demo user.
+router.post('/demo', async (_req: Request, res: Response): Promise<void> => {
+  try {
+    let user = await metadataStore.findUserByEmail(DEMO_EMAIL);
+    if (!user) {
+      const passwordHash = await hashPassword(crypto.randomUUID());
+      user = await metadataStore.createUser(DEMO_EMAIL, passwordHash);
+    }
+    const token = signToken({ userId: user.id, email: user.email });
+    res.json({
+      user: { id: user.id, email: user.email, created_at: user.created_at },
+      token,
+      demo: true
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'Demo login failed' });
   }
 });
 

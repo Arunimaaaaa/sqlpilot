@@ -13,7 +13,6 @@ import {
   Key,
   Network,
   RefreshCw,
-  ExternalLink,
   Lock
 } from 'lucide-react';
 
@@ -103,13 +102,13 @@ export default function ConnectionsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight flex items-center space-x-2.5">
-            <Server className="w-6 h-6 text-sky-400" />
+          <h1 className="text-2xl font-bold text-ink tracking-tight flex items-center space-x-2.5">
+            <Server className="w-6 h-6 text-accenttext" />
             <span>Database Connections</span>
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-ink2 mt-1">
             Connect Microsoft SQL Server instances. Credentials are encrypted and stored via AWS Secrets Manager.
           </p>
         </div>
@@ -120,7 +119,7 @@ export default function ConnectionsPage() {
             setErrorMsg(null);
             setIsModalOpen(true);
           }}
-          className="inline-flex items-center space-x-2 px-4 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-lg text-sm font-semibold transition shadow-md shadow-sky-500/15"
+          className="inline-flex items-center space-x-2 px-4 py-2 bg-accent hover:opacity-90 text-white rounded-lg text-sm font-semibold transition shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>New Connection</span>
@@ -129,20 +128,20 @@ export default function ConnectionsPage() {
 
       {/* Connections Grid */}
       {loading ? (
-        <div className="flex items-center justify-center p-12 text-slate-400 space-x-2">
-          <RefreshCw className="w-5 h-5 animate-spin" />
+        <div className="flex items-center justify-center p-12 text-ink2 space-x-2">
+          <RefreshCw className="w-5 h-5 animate-spin text-accenttext" />
           <span>Loading database connections...</span>
         </div>
       ) : connections.length === 0 ? (
-        <div className="text-center py-16 px-4 border border-dashed border-slate-800 rounded-xl bg-slate-900/30">
-          <Server className="w-12 h-12 text-slate-600 mx-auto mb-3" />
-          <h2 className="text-base font-medium text-slate-300">No database connections configured</h2>
-          <p className="text-sm text-slate-500 max-w-sm mx-auto mt-1">
+        <div className="text-center py-16 px-4 border border-dashed border-line2 rounded-xl bg-surface shadow-sm">
+          <Server className="w-12 h-12 text-ink3 mx-auto mb-3" />
+          <h2 className="text-base font-medium text-ink">No database connections configured</h2>
+          <p className="text-sm text-ink2 max-w-sm mx-auto mt-1">
             Add a connection to your local SQL Server container (mcr.microsoft.com/mssql/server:2022) or remote RDS database.
           </p>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="mt-4 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-semibold"
+            className="mt-4 px-4 py-2 bg-accent hover:opacity-90 text-white rounded-lg text-xs font-semibold transition shadow-sm"
           >
             Connect SQL Server
           </button>
@@ -152,50 +151,50 @@ export default function ConnectionsPage() {
           {connections.map(conn => (
             <div
               key={conn.id}
-              className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between space-y-4 shadow-sm"
+              className="bg-surface border border-line rounded-xl p-5 hover:border-line2 hover:-translate-y-0.5 transition flex flex-col justify-between space-y-4 shadow-sm"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                  <div className="flex items-center space-x-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-accentweak text-accenttext flex items-center justify-center">
                       <Server className="w-4 h-4" />
                     </div>
                     <div>
-                      <h2 className="text-base font-semibold text-white">{conn.name}</h2>
-                      <span className="text-xs text-slate-400">{conn.database_name}</span>
+                      <h2 className="text-base font-semibold text-ink">{conn.name}</h2>
+                      <span className="text-xs text-ink2">{conn.database_name}</span>
                     </div>
                   </div>
-                  <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-okweak text-ok border border-okline">
                     <ShieldCheck className="w-3 h-3" />
                     <span>Read-Only</span>
                   </span>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-slate-300 bg-slate-950/60 p-3 rounded-lg border border-slate-800/80 font-mono">
+                <div className="space-y-1.5 text-xs text-ink2 bg-surface2 p-3 rounded-lg border border-line font-mono">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Host:</span>
-                    <span>{conn.server_host}:{conn.port}</span>
+                    <span className="text-ink3">Host:</span>
+                    <span className="text-ink">{conn.server_host}:{conn.port}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Login:</span>
-                    <span>{conn.login_username}</span>
+                    <span className="text-ink3">Login:</span>
+                    <span className="text-ink">{conn.login_username}</span>
                   </div>
-                  <div className="flex justify-between items-center pt-1 border-t border-slate-800/60">
-                    <span className="text-slate-500 flex items-center space-x-1">
-                      <Lock className="w-3 h-3 text-indigo-400" />
+                  <div className="flex justify-between items-center pt-1.5 border-t border-line">
+                    <span className="text-ink3 flex items-center space-x-1">
+                      <Lock className="w-3 h-3 text-accenttext" />
                       <span>Secret:</span>
                     </span>
-                    <span className="text-indigo-400 truncate max-w-[140px]" title={conn.secret_ref}>
+                    <span className="text-accenttext truncate max-w-[140px]" title={conn.secret_ref}>
                       {conn.secret_ref ? 'Ref Stored ✓' : 'Local'}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+              <div className="pt-3 border-t border-line flex items-center justify-between">
                 <button
                   onClick={() => handleSelect(conn.id)}
-                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 transition"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-accenttext hover:opacity-80 transition"
                 >
                   <Network className="w-3.5 h-3.5" />
                   <span>Explore Schema</span>
@@ -203,7 +202,7 @@ export default function ConnectionsPage() {
 
                 <button
                   onClick={() => handleDelete(conn.id)}
-                  className="p-1.5 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded transition"
+                  className="p-1.5 text-ink3 hover:text-dangertext hover:bg-dangerweak rounded-lg transition"
                   title="Remove connection"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -216,16 +215,16 @@ export default function ConnectionsPage() {
 
       {/* Modal: New Connection */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 className="text-lg font-bold text-white flex items-center space-x-2">
-                <Server className="w-5 h-5 text-sky-400" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-surface border border-line rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h2 className="text-lg font-bold text-ink flex items-center space-x-2">
+                <Server className="w-5 h-5 text-accenttext" />
                 <span>Add SQL Server Connection</span>
               </h2>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-white text-sm"
+                className="text-ink2 hover:text-ink text-sm p-1 rounded hover:bg-surface2 transition"
               >
                 ✕
               </button>
@@ -233,81 +232,81 @@ export default function ConnectionsPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Connection Label</label>
+                <label className="block text-xs font-medium text-ink2 mb-1">Connection Label</label>
                 <input
                   type="text"
                   required
                   value={form.name}
                   onChange={e => setForm({ ...form, name: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
+                  className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-sm text-ink placeholder-ink3 focus:outline-none focus:border-accent"
                   placeholder="e.g. Production Analytics Read-Only"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Server Host</label>
+                  <label className="block text-xs font-medium text-ink2 mb-1">Server Host</label>
                   <input
                     type="text"
                     required
                     value={form.server_host}
                     onChange={e => setForm({ ...form, server_host: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
+                    className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-sm text-ink placeholder-ink3 focus:outline-none focus:border-accent"
                     placeholder="localhost or sqlserver"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Port</label>
+                  <label className="block text-xs font-medium text-ink2 mb-1">Port</label>
                   <input
                     type="number"
                     required
                     value={form.port}
                     onChange={e => setForm({ ...form, port: parseInt(e.target.value, 10) || 1433 })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
+                    className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Database Name</label>
+                <label className="block text-xs font-medium text-ink2 mb-1">Database Name</label>
                 <input
                   type="text"
                   required
                   value={form.database_name}
                   onChange={e => setForm({ ...form, database_name: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
+                  className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-sm text-ink placeholder-ink3 focus:outline-none focus:border-accent"
                   placeholder="AdventureStore"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Login Username</label>
+                  <label className="block text-xs font-medium text-ink2 mb-1">Login Username</label>
                   <input
                     type="text"
                     required
                     value={form.login_username}
                     onChange={e => setForm({ ...form, login_username: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
+                    className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-sm text-ink placeholder-ink3 focus:outline-none focus:border-accent"
                     placeholder="sqlpilot_readonly"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                  <label className="block text-xs font-medium text-ink2 mb-1">Password</label>
                   <input
                     type="password"
                     required
                     value={form.password}
                     onChange={e => setForm({ ...form, password: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
+                    className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-sm text-ink placeholder-ink3 focus:outline-none focus:border-accent"
                     placeholder="••••••••••••"
                   />
                 </div>
               </div>
 
               {/* Secrets Note */}
-              <div className="bg-indigo-950/30 border border-indigo-800/40 rounded-lg p-2.5 text-xs text-indigo-300 flex items-start space-x-2">
-                <Lock className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+              <div className="bg-accentweak border border-line rounded-lg p-2.5 text-xs text-accenttext flex items-start space-x-2">
+                <Lock className="w-4 h-4 text-accenttext mt-0.5 shrink-0" />
                 <span>
                   <strong>Zero Plaintext Storage:</strong> Password is saved directly to AWS Secrets Manager (or local encrypted vault). The database only stores an ARN reference.
                 </span>
@@ -318,18 +317,18 @@ export default function ConnectionsPage() {
                 <div
                   className={`p-3 rounded-lg text-xs flex items-center space-x-2 ${
                     testResult.success
-                      ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
-                      : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                      ? 'bg-okweak border border-okline text-ok'
+                      : 'bg-dangerweak border border-danger text-dangertext'
                   }`}
                 >
                   {testResult.success ? (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-ok shrink-0" />
                       <span>Connection verified successfully in {testResult.latencyMs}ms.</span>
                     </>
                   ) : (
                     <>
-                      <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                      <XCircle className="w-4 h-4 text-dangertext shrink-0" />
                       <span>{testResult.error || 'Connection failed'}</span>
                     </>
                   )}
@@ -337,18 +336,18 @@ export default function ConnectionsPage() {
               )}
 
               {errorMsg && (
-                <div className="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs rounded-lg">
+                <div className="p-3 bg-dangerweak border border-danger text-dangertext text-xs rounded-lg">
                   {errorMsg}
                 </div>
               )}
 
               {/* Actions */}
-              <div className="flex items-center justify-between pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-between pt-3 border-t border-line">
                 <button
                   type="button"
                   onClick={handleTest}
                   disabled={testing}
-                  className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition flex items-center space-x-1.5"
+                  className="px-3.5 py-2 rounded-lg bg-surface hover:bg-surface2 text-ink border border-line2 text-xs font-medium transition flex items-center space-x-1.5"
                 >
                   {testing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Key className="w-3.5 h-3.5" />}
                   <span>{testing ? 'Testing...' : 'Test Connection'}</span>
@@ -358,14 +357,14 @@ export default function ConnectionsPage() {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-slate-400 hover:text-white text-xs"
+                    className="px-4 py-2 rounded-lg bg-surface hover:bg-surface2 border border-line2 text-ink2 hover:text-ink text-xs font-medium transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold transition"
+                    className="px-4 py-2 rounded-lg bg-accent hover:opacity-90 text-white text-xs font-semibold transition shadow-sm"
                   >
                     {saving ? 'Saving...' : 'Save Connection'}
                   </button>

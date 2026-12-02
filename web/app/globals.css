@@ -3,13 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --background: #0f172a;
-  --foreground: #f8fafc;
+  --bg: #f6f8fb; --surface: #ffffff; --surface-2: #f1f5f9;
+  --text: #0f172a; --text-2: #475569; --text-3: #94a3b8;
+  --border: #e2e8f0; --border-2: #cbd5e1;
+  --accent: #4f46e5; --accent-weak: #eef2ff; --accent-text: #4338ca;
+  --ok: #0f766e; --ok-weak: #ecfdf5; --ok-border: #99f6e4;
+  --danger: #dc2626; --danger-weak: #fef2f2; --danger-text: #b91c1c;
+  --warn: #b45309; --warn-weak: #fffbeb; --warn-border: #fde68a;
 }
+[data-theme="dark"] {
+  --bg: #0b1120; --surface: #111a2e; --surface-2: #0f1830;
+  --text: #e8edf6; --text-2: #a4b2c9; --text-3: #6b7a94;
+  --border: #1e293b; --border-2: #27364d;
+  --accent: #818cf8; --accent-weak: #1b2142; --accent-text: #c7cdff;
+  --ok: #5eead4; --ok-weak: #0c2a26; --ok-border: #155e52;
+  --danger: #f87171; --danger-weak: #2a1215; --danger-text: #fca5a5;
+  --warn: #fbbf24; --warn-weak: #2a2010; --warn-border: #78561b;
+}
+html, body { background: var(--bg); color: var(--text); transition: background .25s ease, color .25s ease; }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-x: hidden;
 }
@@ -20,12 +33,41 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #1e293b;
+  background: var(--surface-2);
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--border-2);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--text-3);
+}
+
+/* React Flow controls & minimap theme integration */
+.react-flow__controls {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  fill: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+.react-flow__controls-button:hover {
+  background: var(--surface-2) !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+.react-flow__minimap {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.5rem !important;
 }

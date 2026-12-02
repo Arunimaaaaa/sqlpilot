@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { api } from '../../lib/api';
+import { useTheme } from '../../lib/theme-context';
 import ResultsGrid from '../../components/ResultsGrid';
 import {
   Play,
@@ -11,7 +12,6 @@ import {
   Bookmark,
   RefreshCw,
   AlertCircle,
-  HelpCircle,
   CheckCircle2,
   Clock,
   Database
@@ -21,6 +21,7 @@ import {
 const Editor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
 
 export default function ConsolePage() {
+  const { theme } = useTheme();
   const [sql, setSql] = useState<string>(
     `-- SQLPilot Read-Only Console (MS SQL Server 2022)
 SELECT TOP 10 
@@ -120,40 +121,40 @@ ORDER BY total_spent DESC;`
   return (
     <div className="space-y-4">
       {/* Top Banner: Read-Only Guardrail Status */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3 rounded-xl">
-        <div className="flex items-center space-x-2 text-xs">
-          <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface border border-line p-3.5 rounded-xl shadow-sm">
+        <div className="flex items-center space-x-2.5 text-xs">
+          <div className="p-1.5 rounded-lg bg-okweak text-ok border border-okline">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <span className="text-slate-300">
-            <strong>Read-Only Guardrail Active:</strong> Mutating statements (INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE, EXEC, SELECT INTO) are strictly blocked.
+          <span className="text-ink2">
+            <strong className="text-ink">Read-Only Guardrail Active:</strong> Mutating statements (INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE, EXEC, SELECT INTO) are strictly blocked.
           </span>
         </div>
 
-        <div className="text-[11px] text-slate-500 flex items-center space-x-2">
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
+        <div className="text-[11px] text-ink3 flex items-center space-x-2 shrink-0">
+          <Clock className="w-3.5 h-3.5 text-ink3" />
           <span>Timeout: 15s | Cap: 500 rows</span>
         </div>
       </div>
 
       {/* NL Copilot Query Generator */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-3 shadow-lg">
-        <form onSubmit={handleAskLlm} className="flex flex-col sm:flex-row gap-2">
+      <div className="bg-surface border border-line rounded-xl p-4 space-y-3 shadow-sm">
+        <form onSubmit={handleAskLlm} className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Sparkles className="w-4 h-4 text-sky-400 absolute left-3 top-3" />
+            <Sparkles className="w-4 h-4 text-accenttext absolute left-3 top-2.5" />
             <input
               type="text"
               value={nlPrompt}
               onChange={e => setNlPrompt(e.target.value)}
               placeholder="Ask SQLPilot in English (e.g. 'Show active products with price above $100 and low stock')"
-              className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
+              className="w-full bg-surface2 border border-line2 rounded-lg pl-9 pr-4 py-2 text-xs text-ink placeholder-ink3 focus:outline-none focus:border-accent transition"
             />
           </div>
 
           <button
             type="submit"
             disabled={askingLlm || !nlPrompt.trim()}
-            className="px-4 py-2 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 disabled:opacity-50 text-white rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 transition shadow-md shadow-sky-500/10 shrink-0"
+            className="px-4 py-2 bg-accent hover:opacity-90 disabled:opacity-50 text-white rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 transition shadow-sm shrink-0"
           >
             {askingLlm ? (
               <>
@@ -171,10 +172,10 @@ ORDER BY total_spent DESC;`
 
         {/* LLM Explanation Card */}
         {llmExplanation && (
-          <div className="bg-sky-950/30 border border-sky-800/40 rounded-lg p-3 text-xs text-sky-200 flex items-start space-x-2.5 animate-in fade-in duration-150">
-            <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+          <div className="bg-accentweak border border-line rounded-lg p-3 text-xs text-accenttext flex items-start space-x-2.5 animate-in fade-in duration-150">
+            <CheckCircle2 className="w-4 h-4 text-accenttext shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold text-sky-300">AI Explanation: </span>
+              <span className="font-semibold">AI Explanation: </span>
               <span>{llmExplanation}</span>
             </div>
           </div>
@@ -182,19 +183,19 @@ ORDER BY total_spent DESC;`
       </div>
 
       {/* Monaco Editor Container */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-        <div className="px-4 py-2 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between text-xs">
-          <div className="flex items-center space-x-2 text-slate-400">
-            <Database className="w-3.5 h-3.5 text-sky-400" />
-            <span className="font-semibold text-slate-300">T-SQL Query Console</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-[11px] text-slate-500">Press Ctrl+Enter to execute</span>
+      <div className="bg-surface border border-line rounded-xl overflow-hidden shadow-sm">
+        <div className="px-4 py-2.5 bg-surface2 border-b border-line flex items-center justify-between text-xs">
+          <div className="flex items-center space-x-2 text-ink2">
+            <Database className="w-3.5 h-3.5 text-accenttext" />
+            <span className="font-semibold text-ink">T-SQL Query Console</span>
+            <span className="text-line2">|</span>
+            <span className="text-[11px] text-ink3">Press Ctrl+Enter to execute</span>
           </div>
 
           <div className="flex items-center space-x-2">
             <button
               onClick={() => setSavingSnippet(true)}
-              className="flex items-center space-x-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition"
+              className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surface2 text-ink border border-line2 text-xs font-medium transition"
               title="Save as snippet"
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -204,7 +205,7 @@ ORDER BY total_spent DESC;`
             <button
               onClick={handleRunQuery}
               disabled={running}
-              className="flex items-center space-x-1.5 px-3 py-1 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold rounded text-xs transition shadow-md shadow-emerald-500/20"
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-accent hover:opacity-90 disabled:opacity-50 text-white font-semibold rounded-lg text-xs transition shadow-sm"
             >
               {running ? (
                 <>
@@ -226,7 +227,7 @@ ORDER BY total_spent DESC;`
           <Editor
             height="100%"
             defaultLanguage="sql"
-            theme="vs-dark"
+            theme={theme === 'dark' ? 'vs-dark' : 'light'}
             value={sql}
             onChange={(val) => setSql(val || '')}
             options={{
@@ -242,18 +243,18 @@ ORDER BY total_spent DESC;`
 
       {/* Snippet Saved Notification */}
       {snippetSavedAlert && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs rounded-xl flex items-center space-x-2 animate-in fade-in duration-150">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="p-3 bg-okweak border border-okline text-ok text-xs rounded-xl flex items-center space-x-2 animate-in fade-in duration-150">
+          <CheckCircle2 className="w-4 h-4 text-ok" />
           <span>Snippet saved successfully! Accessible in History & Snippets.</span>
         </div>
       )}
 
       {/* Error Alert */}
       {error && (
-        <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs rounded-xl flex items-start space-x-2.5 animate-in fade-in duration-150">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div className="p-3.5 bg-dangerweak border border-danger text-dangertext text-xs rounded-xl flex items-start space-x-2.5 animate-in fade-in duration-150">
+          <AlertCircle className="w-4 h-4 text-dangertext shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-rose-200">Execution / Validation Error:</span>
+            <span className="font-semibold">Execution / Validation Error:</span>
             <p className="mt-0.5 font-mono">{error}</p>
           </div>
         </div>
@@ -272,32 +273,32 @@ ORDER BY total_spent DESC;`
 
       {/* Save Snippet Modal */}
       {savingSnippet && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
-            <h2 className="text-base font-bold text-white flex items-center space-x-2">
-              <Bookmark className="w-4 h-4 text-sky-400" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-surface border border-line rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+            <h2 className="text-base font-bold text-ink flex items-center space-x-2">
+              <Bookmark className="w-4 h-4 text-accenttext" />
               <span>Save Query Snippet</span>
             </h2>
             <div>
-              <label className="block text-xs text-slate-300 mb-1">Snippet Title</label>
+              <label className="block text-xs font-medium text-ink2 mb-1">Snippet Title</label>
               <input
                 type="text"
                 value={snippetTitle}
                 onChange={e => setSnippetTitle(e.target.value)}
                 placeholder="e.g. Top Customers Spend Summary"
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
+                className="w-full bg-surface2 border border-line2 rounded-lg px-3 py-2 text-xs text-ink placeholder-ink3 focus:outline-none focus:border-accent"
               />
             </div>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 onClick={() => setSavingSnippet(false)}
-                className="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs"
+                className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface2 border border-line2 text-ink2 hover:text-ink text-xs font-medium transition"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveSnippet}
-                className="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold"
+                className="px-4 py-1.5 rounded-lg bg-accent hover:opacity-90 text-white text-xs font-semibold transition shadow-sm"
               >
                 Save
               </button>

@@ -25,26 +25,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const savedToken = localStorage.getItem('sqlpilot_token');
-    const savedUser = localStorage.getItem('sqlpilot_user');
-    if (savedToken && savedUser) {
+    const init = async () => {
+      const savedToken = localStorage.getItem('sqlpilot_token');
+      const savedUser = localStorage.getItem('sqlpilot_user');
+
+      // Reuse a saved session, but never the old hard-coded fake token,
+      // which the backend rejects with 401 (that was the "empty app" bug).
+      if (savedToken && savedUser && savedToken !== 'demo-session-token') {
+        try {
+          setToken(savedToken);
+          setUser(JSON.parse(savedUser));
+          setIsLoading(false);
+          return;
+        } catch (e) {
+          localStorage.removeItem('sqlpilot_token');
+          localStorage.removeItem('sqlpilot_user');
+        }
+      }
+
+      // Out-of-the-box: fetch a REAL signed token for the demo user.
       try {
-        setToken(savedToken);
-        setUser(JSON.parse(savedUser));
+        const res = await api.auth.demo();
+        setUser(res.user);
+        setToken(res.token);
+        localStorage.setItem('sqlpilot_token', res.token);
+        localStorage.setItem('sqlpilot_user', JSON.stringify(res.user));
       } catch (e) {
         localStorage.removeItem('sqlpilot_token');
         localStorage.removeItem('sqlpilot_user');
+      } finally {
+        setIsLoading(false);
       }
-    } else {
-      // Auto-set a guest/demo user for seamless out-of-the-box local exploration
-      const demoUser = { id: 1, email: 'developer@sqlpilot.local' };
-      const demoToken = 'demo-session-token';
-      setUser(demoUser);
-      setToken(demoToken);
-      localStorage.setItem('sqlpilot_user', JSON.stringify(demoUser));
-      localStorage.setItem('sqlpilot_token', demoToken);
-    }
-    setIsLoading(false);
+    };
+
+    init();
   }, []);
 
   const login = async (email: string, pass: string) => {
@@ -72,7 +86,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={{ user, token, isLoading, login, register, logout }}>
-      {children}
+      {isLoading ? (
+        <div className="min-h-screen flex items-center justify-center bg-app text-ink3">
+          <div className="flex flex-col items-center gap-3">
+            <div className="h-8 w-8 rounded-full border-2 border-line2 border-t-accent animate-spin" />
+            <p className="text-sm">Starting SQLPilot…</p>
+          </div>
+        </div>
+      ) : (
+        children
+      )}
     </AuthContext.Provider>
   );
 }

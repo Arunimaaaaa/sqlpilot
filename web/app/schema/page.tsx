@@ -17,11 +17,7 @@ import { api } from '../../lib/api';
 import {
   Network,
   RefreshCw,
-  Search,
-  Key,
-  Layers,
-  Database,
-  Info
+  Search
 } from 'lucide-react';
 
 const nodeTypes = {
@@ -77,14 +73,14 @@ export default function SchemaErdPage() {
           target: fk.to_table,
           animated: true,
           label: `${fk.from_column} → ${fk.to_column}`,
-          labelStyle: { fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' },
-          labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+          labelStyle: { fill: 'var(--text-2)', fontSize: 10, fontFamily: 'monospace' },
+          labelBgStyle: { fill: 'var(--surface)', fillOpacity: 0.92 },
           labelBgPadding: [4, 2],
           labelBgBorderRadius: 4,
-          style: { stroke: '#38bdf8', strokeWidth: 2 },
+          style: { stroke: 'var(--accent)', strokeWidth: 2 },
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: '#38bdf8',
+            color: 'var(--accent)',
             width: 15,
             height: 15
           }
@@ -123,19 +119,19 @@ export default function SchemaErdPage() {
   return (
     <div className="h-[calc(100vh-120px)] flex flex-col space-y-4">
       {/* Top Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface border border-line p-3.5 rounded-xl shadow-sm">
         <div className="flex items-center space-x-3">
-          <div className="p-2 bg-sky-500/10 text-sky-400 rounded-lg">
+          <div className="p-2 bg-accentweak text-accenttext rounded-lg">
             <Network className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-base font-bold text-white flex items-center space-x-2">
+            <h1 className="text-base font-bold text-ink flex items-center space-x-2">
               <span>Interactive Schema ERD</span>
-              <span className="text-xs font-normal text-slate-400 bg-slate-800 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-normal text-ink2 bg-surface2 border border-line px-2 py-0.5 rounded-full">
                 {schema?.database_name || 'AdventureStore'}
               </span>
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-ink2">
               Live schema introspected from SQL Server metadata & foreign keys.
             </p>
           </div>
@@ -144,13 +140,13 @@ export default function SchemaErdPage() {
         <div className="flex items-center space-x-3">
           {/* Search Table */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" />
+            <Search className="w-4 h-4 text-ink3 absolute left-2.5 top-2" />
             <input
               type="text"
               placeholder="Filter tables..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="bg-slate-950 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 w-44"
+              className="bg-surface2 border border-line2 rounded-lg pl-8 pr-3 py-1.5 text-xs text-ink placeholder-ink3 focus:outline-none focus:border-accent w-44"
             />
           </div>
 
@@ -158,19 +154,22 @@ export default function SchemaErdPage() {
           <button
             onClick={() => loadSchema(true)}
             disabled={refreshing}
-            className="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-medium transition"
+            className="flex items-center space-x-1.5 px-3 py-1.5 bg-surface hover:bg-surface2 text-ink border border-line2 rounded-lg text-xs font-medium transition"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-sky-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-accenttext' : ''}`} />
             <span>{refreshing ? 'Introspecting...' : 'Re-introspect'}</span>
           </button>
         </div>
       </div>
 
       {/* Main Diagram Canvas */}
-      <div className="flex-1 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden relative shadow-inner">
+      <div
+        className="flex-1 border border-line rounded-xl overflow-hidden relative shadow-sm"
+        style={{ background: 'var(--surface-2)' }}
+      >
         {loading ? (
-          <div className="h-full flex items-center justify-center text-slate-400 space-x-2">
-            <RefreshCw className="w-6 h-6 animate-spin text-sky-400" />
+          <div className="h-full flex items-center justify-center text-ink2 space-x-2">
+            <RefreshCw className="w-6 h-6 animate-spin text-accenttext" />
             <span className="text-sm">Querying SQL Server INFORMATION_SCHEMA & foreign keys...</span>
           </div>
         ) : (
@@ -185,27 +184,26 @@ export default function SchemaErdPage() {
             minZoom={0.2}
             maxZoom={1.5}
           >
-            <Background color="#1e293b" gap={24} size={1.5} />
-            <Controls className="!bg-slate-900 !border-slate-700 !fill-slate-300" />
+            <Background color="var(--border-2)" gap={24} size={1.5} />
+            <Controls />
             <MiniMap
-              nodeColor="#0284c7"
-              maskColor="rgba(15, 23, 42, 0.7)"
-              className="!bg-slate-900 !border-slate-800"
+              nodeColor="var(--accent)"
+              maskColor="rgba(15, 23, 42, 0.14)"
             />
           </ReactFlow>
         )}
 
         {/* Selected Table Inspector Sidebar */}
         {selectedTable && (
-          <div className="absolute right-4 top-4 bottom-4 w-80 bg-slate-900/95 border border-slate-700 rounded-xl p-4 shadow-2xl overflow-y-auto space-y-4 backdrop-blur-md animate-in slide-in-from-right-4 duration-150 text-xs">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <div className="absolute right-4 top-4 bottom-4 w-80 bg-surface border border-line rounded-xl p-4 shadow-xl overflow-y-auto space-y-4 animate-in slide-in-from-right-4 duration-150 text-xs">
+            <div className="flex items-center justify-between border-b border-line pb-2.5">
               <div>
-                <span className="text-[10px] text-sky-400 font-mono uppercase tracking-wider">Table Details</span>
-                <h2 className="text-sm font-bold text-white">{selectedTable.table_name}</h2>
+                <span className="text-[10px] text-accenttext font-mono uppercase tracking-wider">Table Details</span>
+                <h2 className="text-sm font-bold text-ink">{selectedTable.table_name}</h2>
               </div>
               <button
                 onClick={() => setSelectedTable(null)}
-                className="text-slate-400 hover:text-white p-1"
+                className="text-ink2 hover:text-ink p-1 rounded hover:bg-surface2 transition"
               >
                 ✕
               </button>
@@ -213,12 +211,12 @@ export default function SchemaErdPage() {
 
             {/* Columns Summary */}
             <div className="space-y-1.5">
-              <span className="text-slate-400 font-medium">Columns ({selectedTable.columns?.length})</span>
-              <div className="bg-slate-950 p-2 rounded-lg border border-slate-800 space-y-1 font-mono">
+              <span className="text-ink2 font-medium">Columns ({selectedTable.columns?.length})</span>
+              <div className="bg-surface2 p-2.5 rounded-lg border border-line space-y-1 font-mono">
                 {selectedTable.columns?.map((c: any) => (
                   <div key={c.column_name} className="flex justify-between items-center py-0.5">
-                    <span className="text-slate-200 truncate pr-2">{c.column_name}</span>
-                    <span className="text-slate-500">{c.data_type}</span>
+                    <span className="text-ink truncate pr-2">{c.column_name}</span>
+                    <span className="text-ink3">{c.data_type}</span>
                   </div>
                 ))}
               </div>
@@ -227,13 +225,13 @@ export default function SchemaErdPage() {
             {/* Foreign Keys */}
             {selectedTable.foreign_keys && selectedTable.foreign_keys.length > 0 && (
               <div className="space-y-1.5">
-                <span className="text-slate-400 font-medium">Outgoing Foreign Keys</span>
+                <span className="text-ink2 font-medium">Outgoing Foreign Keys</span>
                 <div className="space-y-1">
                   {selectedTable.foreign_keys.map((fk: any, i: number) => (
-                    <div key={i} className="bg-slate-950 p-2 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300">
-                      <div className="text-sky-400">{fk.from_column}</div>
-                      <div className="text-slate-500">↓ references</div>
-                      <div className="text-emerald-400">{fk.to_table}.{fk.to_column}</div>
+                    <div key={i} className="bg-surface2 p-2.5 rounded-lg border border-line text-[11px] font-mono text-ink2">
+                      <div className="text-accenttext">{fk.from_column}</div>
+                      <div className="text-ink3">↓ references</div>
+                      <div className="text-ok">{fk.to_table}.{fk.to_column}</div>
                     </div>
                   ))}
                 </div>
@@ -243,12 +241,12 @@ export default function SchemaErdPage() {
             {/* Indexes */}
             {selectedTable.indexes && selectedTable.indexes.length > 0 && (
               <div className="space-y-1.5">
-                <span className="text-slate-400 font-medium">Indexes</span>
+                <span className="text-ink2 font-medium">Indexes</span>
                 <div className="space-y-1">
                   {selectedTable.indexes.map((idx: any, i: number) => (
-                    <div key={i} className="bg-slate-950 p-2 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 flex justify-between">
-                      <span className="truncate pr-2">{idx.index_name}</span>
-                      <span className="text-slate-500">{idx.is_unique ? 'Unique' : 'Non-unique'}</span>
+                    <div key={i} className="bg-surface2 p-2.5 rounded-lg border border-line text-[11px] font-mono text-ink2 flex justify-between">
+                      <span className="truncate pr-2 text-ink">{idx.index_name}</span>
+                      <span className="text-ink3">{idx.is_unique ? 'Unique' : 'Non-unique'}</span>
                     </div>
                   ))}
                 </div>

@@ -38,6 +38,10 @@ export const api = {
       request<{ user: any; token: string }>('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify(body)
+      }),
+    demo: () =>
+      request<{ user: any; token: string; demo?: boolean }>('/api/auth/demo', {
+        method: 'POST'
       })
   },
 
